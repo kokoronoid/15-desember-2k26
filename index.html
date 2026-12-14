@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>15/12/2026 ♡</title>
+<style>
+
+#tombolMusik {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    margin: 0;
+    box-shadow: 0 5px 20px #e89ab888;
+}
+
+#tombolMusik:hover {
+    transform: translateX(-50%) translateY(-3px);
+}
+
+.judul-lagu {
+    display: block;
+    font-size: 11px;
+    font-weight: normal;
+    margin-top: 4px;
+    animation: kedip 2.5s ease-in-out infinite;
+}
+
+@keyframes kedip {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+}
+
+:root{--pink:#ef83a7;--ink:#382b3b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,serif;color:var(--ink);background:radial-gradient(circle at top,#ffe2eb,#fff8f7 55%,#f5eaff);min-height:100vh;overflow-x:hidden}
+main{width:min(760px,92%);margin:auto;padding:54px 0 70px;text-align:center}
+.tag{letter-spacing:4px;text-transform:uppercase;font:11px Arial;color:#b56c89}
+h1{font-size:clamp(38px,9vw,68px);font-weight:400;margin:18px 0 10px}
+p{line-height:1.7}.lead{max-width:500px;margin:0 auto 25px;color:#765b6b}
+button{border:0;border-radius:999px;padding:13px 20px;background:#ef83a7;color:white;font-weight:700;cursor:pointer;margin:7px;box-shadow:0 8px 20px #e89ab855;transition:.2s}
+button:hover{transform:translateY(-3px)}button.secondary{background:white;color:#b45e81;border:1px solid #f3c3d3}
+.panel{display:none;margin:22px auto;padding:22px;background:#ffffffd9;border:1px solid #f4d5df;border-radius:24px;max-width:620px;box-shadow:0 15px 45px #9b61721c;animation:rise .45s ease}
+.panel.show{display:block}.panel h2{font-weight:400;margin-top:0}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.gallery img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:15px;background:#f8dce6;border:1px solid #f3d2df}
+.small{font:12px Arial;color:#a17c8c}.heart{color:#ec79a0;font-size:24px}
+footer{margin-top:42px;font:12px Arial;color:#a17c8c}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.spark{position:fixed;pointer-events:none;animation:fall 2.5s linear forwards;font-size:20px}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+@media(max-width:430px){.gallery{gap:6px}.gallery img{border-radius:10px}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<audio id="musik" loop>
+    <source src="./Download.mp3" type="audio/mpeg">
+</audio>
+
+<button onclick="putarMusik()" id="tombolMusik">
+    ▶ Putar Musik
+    <span class="judul-lagu">♡ Klik Untuk Memutar Musik ♡</span>
+</button>
+
+
+
+<main>
+  <div class="tag">a little something for you</div>
+  <h1>Happy Birthday, Sayangkuuu 💐 <span class="heart">♡</span></h1>
+  <p class="lead">Ada sesuatu yang pengen aku sampaiin. Coba buka satu per satu, yaaa.</p>
+  <button onclick="reveal('one'); hearts()">Buka kejutan pertama ✨</button>
+  <button class="secondary" onclick="reveal('two')">Gallery 📷</button>
+  <button class="secondary" onclick="reveal('three')">Pesan kecil 💌</button>
+  <button class="secondary" onclick="reveal('four'); hearts()">Kejutan terakhir 🎁</button>
+
+  <section class="panel" id="one">
+    <h2>Hari ini tentang kamu 🌷</h2>
+    <p>Selamat ulang tahun, Cintakuuu 💗. Semoga hari ini dan seterusnya dipenuhi hal-hal baik, tawa, dan alasan untuk bahagia. Kamu pantas mendapatkan banyak hal indah.</p>
+  </section>
+  <section class="panel" id="two">
+    <h2>Foto Lucuukkkk Kamuuuuu ♡</h2>
+    <p>Beberapa foto yang menurut aku lucu !.</p>
+    <div class="gallery">
+      <img src="foto1.jpg" alt="Kenangan 1">
+      <img src="foto2.jpg" alt="Kenangan 2">
+      <img src="foto3.jpg" alt="Kenangan 3">
+      <img src="foto4.jpg" alt="Kenangan 4">
+      <img src="foto5.jpg" alt="Kenangan 5">
+      <img src="foto6.jpg" alt="Kenangan 6">
+      <img src="foto7.jpg" alt="Kenangan 7">
+      <img src="foto8.jpg" alt="Kenangan 8">
+      <img src="foto9.jpg" alt="Kenangan 9">
+    </div>
+    <p class="small">Ini adalah foto kamu yang menurut aku lucuuu. Kamu udah lucuu tapi ini lucuuu bangeetttttt</p>
+  </section>
+  <section class="panel" id="three">
+    <h2>Untuk Sayangkuu, Adel.</h2>
+    <p>Terima kasih sudah menjadi bagian dari cerita. Semoga bertambahnya usia membawa ketenangan, kesempatan baru, dan semua hal yang sedang kamu perjuangkan. Jangan lupa bahagia dan jaga diri baik-baik, yaaaaa.</p>
+  </section>
+  <section class="panel" id="four">
+    <h2>One more thing… 💗</h2>
+    <p>Selamat ulang tahun, Sayangkuuuuu! Semoga semua doa baik menemukan jalannya. Semoga kamu selalu punya banyak alasan untuk tetap tersenyum.</p>
+    <div class="heart">♡ ♡ ♡</div>
+  </section>
+  <footer>made with care · from Adul · special to Adel</footer>
+</main>
+<script>
+function reveal(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'));
+  document.getElementById(id).classList.add('show');
+  document.getElementById(id).scrollIntoView({behavior:'smooth',block:'center'});
+}
+function hearts(){
+  const symbols=['♡','✦','♥','✧'];
+  for(let i=0;i<24;i++){
+    const s=document.createElement('span');s.className='spark';
+    s.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    s.style.left=Math.random()*100+'vw';s.style.top='-25px';
+    s.style.color=['#ef83a7','#c69be8','#f2b4c9'][i%3];
+    s.style.animationDelay=(Math.random()*.8)+'s';
+    document.body.appendChild(s);setTimeout(()=>s.remove(),3500);
+  }
+}
+
+async function putarMusik() {
+    const musik = document.getElementById("musik");
+    const tombol = document.getElementById("tombolMusik");
+
+    try {
+        if (musik.paused) {
+            await musik.play();
+        } else {
+            musik.pause();
+        }
+
+        tombol.innerHTML = `
+            ${musik.paused ? "▶ Putar Musik" : "⏸ Pause Musik"}
+            <span class="judul-lagu">♡ Hannah Montana - Rex Orange County ♡</span>
+        `;
+
+    } catch (error) {
+        alert("Musik gagal diputar!");
+        console.error(error);
+    }
+}
+
+</script>
+</body>
+</html>
