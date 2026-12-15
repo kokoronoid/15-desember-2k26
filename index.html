@@ -5,15 +5,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>15/12/2026 ♡</title>
 <style>
-    
-html {
-    scroll-behavior: smooth;
+
+  #formUcapan input,
+#formUcapan textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 7px 0;
+    border: 1px solid #f3c3d3;
+    border-radius: 14px;
+    font-family: Arial;
+    font-size: 14px;
+    background: white;
+    color: #382b3b;
 }
 
-    section {
-    scroll-margin-top: 20px;
+#formUcapan textarea {
+    min-height: 110px;
+    resize: vertical;
 }
-    
+
+#daftarUcapan {
+    display: grid;
+    gap: 12px;
+    margin-top: 20px;
+    text-align: left;
+}
+
+.item-ucapan {
+    background: #fff0f5;
+    padding: 16px;
+    border-radius: 16px;
+    border: 1px solid #f4d5df;
+    overflow-wrap: anywhere;
+}
+
+.item-ucapan strong {
+    color: #b45e81;
+}
+
+.item-ucapan p {
+    margin-bottom: 5px;
+}
+
 #tombolMusik {
     position: fixed;
     bottom: 20px;
@@ -60,6 +93,11 @@ footer{margin-top:42px;font:12px Arial;color:#a17c8c}
 .spark{position:fixed;pointer-events:none;animation:fall 2.5s linear forwards;font-size:20px}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
 @media(max-width:430px){.gallery{gap:6px}.gallery img{border-radius:10px}.panel{padding:16px}}
+
+html {
+    scroll-behavior: smooth;
+}
+
 </style>
 </head>
 <body>
@@ -112,26 +150,87 @@ footer{margin-top:42px;font:12px Arial;color:#a17c8c}
     <p>Selamat ulang tahun, Sayangkuuuuu! Semoga semua doa baik menemukan jalannya. Semoga kamu selalu punya banyak alasan untuk tetap tersenyum.</p>
     <div class="heart">♡ ♡ ♡</div>
   </section>
+
+<section class="panel show" id="buku-ucapan">
+    <h2>💌 Buku Ucapan Adel</h2>
+    <p>Tinggalkan ucapan manis untuk Adel ♡</p>
+
+    <form id="formUcapan">
+        <input
+            type="text"
+            id="namaUcapan"
+            placeholder="Nama kamu..."
+            maxlength="40"
+            required
+        >
+
+        <textarea
+            id="pesanUcapan"
+            placeholder="Tulis ucapan ulang tahun..."
+            maxlength="500"
+            required
+        ></textarea>
+
+        <button type="submit" id="btnKirim">
+            Kirim Ucapan ♡
+        </button>
+    </form>
+
+    <p id="statusUcapan" class="small"></p>
+
+    <h3>Ucapan dari teman-teman 💗</h3>
+    <div id="daftarUcapan">
+        <p class="small">Memuat ucapan...</p>
+    </div>
+</section>
+
+
   <footer>made with care · from Adul · special to Adel</footer>
 </main>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-function reveal(id){
-  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'));
-  document.getElementById(id).classList.add('show');
-  document.getElementById(id).scrollIntoView({behavior:'smooth',block:'center'});
-}
-function hearts(){
-  const symbols=['♡','✦','♥','✧'];
-  for(let i=0;i<24;i++){
-    const s=document.createElement('span');s.className='spark';
-    s.textContent=symbols[Math.floor(Math.random()*symbols.length)];
-    s.style.left=Math.random()*100+'vw';s.style.top='-25px';
-    s.style.color=['#ef83a7','#c69be8','#f2b4c9'][i%3];
-    s.style.animationDelay=(Math.random()*.8)+'s';
-    document.body.appendChild(s);setTimeout(()=>s.remove(),3500);
-  }
+// ===============================
+// BUKA KEJUTAN
+// ===============================
+function reveal(id) {
+    document.querySelectorAll('.panel').forEach(p => {
+        p.classList.remove('show');
+    });
+
+    const panel = document.getElementById(id);
+    panel.classList.add('show');
+    panel.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+    });
 }
 
+// ===============================
+// EFEK HATI
+// ===============================
+function hearts() {
+    const symbols = ['♡', '✦', '♥', '✧'];
+
+    for (let i = 0; i < 24; i++) {
+        const s = document.createElement('span');
+        s.className = 'spark';
+        s.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        s.style.left = Math.random() * 100 + 'vw';
+        s.style.top = '-25px';
+        s.style.color = ['#ef83a7', '#c69be8', '#f2b4c9'][i % 3];
+        s.style.animationDelay = Math.random() * 0.8 + 's';
+
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 3500);
+    }
+}
+
+// ===============================
+// MUSIK
+// ===============================
 async function putarMusik() {
     const musik = document.getElementById("musik");
     const tombol = document.getElementById("tombolMusik");
@@ -147,13 +246,108 @@ async function putarMusik() {
             ${musik.paused ? "▶ Putar Musik" : "⏸ Pause Musik"}
             <span class="judul-lagu">♡ Hannah Montana - Rex Orange County ♡</span>
         `;
-
     } catch (error) {
         alert("Musik gagal diputar!");
         console.error(error);
     }
 }
 
+// ===============================
+// SUPABASE
+// ===============================
+const SUPABASE_URL = "https://vltsgqczqxlhvyvjrlmf.supabase.co";
+const SUPABASE_KEY = "sb_publishable_uG8d7MLBZ0uJ-GAiqFjV_Q_TcnhJ4E9";
+
+const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+// ===============================
+// MEMUAT UCAPAN
+// ===============================
+async function muatUcapan() {
+    const daftar = document.getElementById("daftarUcapan");
+
+    const { data, error } = await db
+        .from("ucapan_adel")
+        .select("nama, pesan, created_at")
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        daftar.textContent = "Gagal memuat ucapan. Coba refresh halaman.";
+        console.error(error);
+        return;
+    }
+
+    daftar.replaceChildren();
+
+    if (!data || data.length === 0) {
+        daftar.textContent = "Belum ada ucapan. Jadilah yang pertama! 💗";
+        return;
+    }
+
+    data.forEach(item => {
+        const kartu = document.createElement("div");
+        kartu.className = "item-ucapan";
+
+        const nama = document.createElement("strong");
+        nama.textContent = item.nama;
+
+        const pesan = document.createElement("p");
+        pesan.textContent = item.pesan;
+
+        const tanggal = document.createElement("small");
+        tanggal.textContent = new Date(item.created_at).toLocaleString("id-ID");
+
+        kartu.append(nama, pesan, tanggal);
+        daftar.appendChild(kartu);
+    });
+}
+
+// ===============================
+// KIRIM UCAPAN
+// ===============================
+document.getElementById("formUcapan").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const nama = document.getElementById("namaUcapan").value.trim();
+    const pesan = document.getElementById("pesanUcapan").value.trim();
+    const tombol = document.getElementById("btnKirim");
+    const status = document.getElementById("statusUcapan");
+
+    if (!nama || !pesan) return;
+
+    tombol.disabled = true;
+    tombol.textContent = "Mengirim...";
+    status.textContent = "";
+
+    try {
+        const { error } = await db
+            .from("ucapan_adel")
+            .insert([{ nama, pesan }]);
+
+        if (error) throw error;
+
+        status.textContent = "Yeay! Ucapan berhasil dikirim 💗";
+        this.reset();
+        await muatUcapan();
+
+    } catch (error) {
+        status.textContent = "Ucapan gagal dikirim. Coba lagi!";
+        console.error(error);
+    } finally {
+        tombol.disabled = false;
+        tombol.textContent = "Kirim Ucapan ♡";
+    }
+});
+
+// ===============================
+// JALANKAN
+// ===============================
+muatUcapan();
 </script>
+
+
 </body>
 </html>
